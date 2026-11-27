@@ -1,0 +1,40 @@
+{
+  "test/dom.mjs": {
+    "prototype-replacement": {
+      "count": 3,
+      "reason": "Held: CodeMirror measures text through Range and Element layout methods that jsdom lacks, and the shims return empty rectangles. Resumes when these layout assertions run in the end-to-end tier, where the platform answers layout."
+    },
+    "global-replacement": {
+      "count": 1,
+      "reason": "Held: the jsdom window is installed as the global document so CodeMirror can mount in the unit tier. Resumes when the page mount runs against the platform document of the tier that provides it."
+    }
+  },
+  "test/editor-view.mjs": {
+    "prototype-replacement": {
+      "count": 3,
+      "reason": "Held: the same layout shims as test/dom.mjs, applied to the view window of each editor test. Resumes with the move of the layout assertions to the end-to-end tier."
+    }
+  },
+  "test/editor.test.mjs": {
+    "global-replacement": {
+      "count": 1,
+      "reason": "Held: the formatter release is controlled through a global hook, because no real input yet releases a pending format at a chosen point. Resumes when a tracked fixture formatter is released by a real input."
+    },
+    "inline-module": {
+      "count": 1,
+      "reason": "Held: the formatter module is written inside the test as a data URL. Resumes with the fixture formatter of the entry above, which moves it into test/fixtures."
+    }
+  },
+  "test/fixtures/page-view.mjs": {
+    "global-replacement": {
+      "count": 7,
+      "reason": "Held: the page harness installs the window globals, the viewport, the ResizeObserver class, the theme and surface start values, and the native sok-view handler of a page. The platform answers belong to the unit host tier or the end-to-end tier. Resumes when the page host moves to the tier that provides these platform objects."
+    }
+  },
+  "test/view.test.mjs": {
+    "global-replacement": {
+      "count": 1,
+      "reason": "Held: the test sets the start values of the page on the window through the page harness. Resumes with the move of the page harness in the entry above."
+    }
+  }
+}

@@ -10,20 +10,20 @@ const CLASSES = ["lifecycle", "input", "call", "io", "frame"];
 const TYPES = ["string", "number", "integer", "boolean", "array", "object", "null"];
 
 /** A runtime whose log functions record the calls. */
-function fakeRuntime() {
+function recordingRuntime() {
   const calls = [];
   return { calls, log: Object.fromEntries(LEVELS.map((level) => [level, (event, fields) => calls.push({ level, event, fields: typeof fields === "function" ? fields() : fields })])) };
 }
 
 test("the emitter strips the plugin prefix and calls the log function of the level", () => {
-  const runtime = fakeRuntime();
+  const runtime = recordingRuntime();
   const emitEvent = createEmitter(runtime, "editor");
   emitEvent("warn", "plugin.editor.save", { path: "a.js", ok: false });
   assert.deepEqual(runtime.calls, [{ level: "warn", event: "save", fields: { path: "a.js", ok: false } }]);
 });
 
 test("the emitter refuses a name outside the plugin and a level that does not exist", () => {
-  const emitEvent = createEmitter(fakeRuntime(), "editor");
+  const emitEvent = createEmitter(recordingRuntime(), "editor");
   assert.throws(() => emitEvent("info", "plugin.hwp.save", {}), /plugin\.editor\./);
   assert.throws(() => emitEvent("loud", "plugin.editor.save", {}), /level/);
 });

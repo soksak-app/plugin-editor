@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- E61: scripts/check-stand-ins.mjs는 test/stand-ins.json 보류 목록 밖에서 시험과 기록의 stand-in에 실패한다. 예외를 던지는 formatter는 tracked fixture이고, page module이 fetch를 부르지 않으므로 fetch 감시를 지웠다.
 - E69: version은 0.0.30이고, E68를 `engines.soksak` `^0.0.41`로 release한다.
 - E68: `package.json`은 `ui/view.js`가 import하는 `ui/view-context.js`를 배포하고, `test/pack.test.mjs`는 배포되는 module의 상대 import를 `acorn`과 `acorn-walk`로 읽어 `pnpm pack --dry-run`의 파일 목록과 비교한다. Red: test가 `ui/view.js imports ./view-context.js, which the release does not hold`를 보고했다. Green: test가 통과하고, `make test`의 test 157개도 통과한다.
 - E67: version은 0.0.29이고, E66를 `engines.soksak` `^0.0.41`로 release한다.
@@ -73,7 +74,7 @@
 
 - E40: `@soksak/plugin-api`를 API 0.0.21의 public core commit에 고정하고 pnpm으로 lockfile을 갱신한다. 두 copied view contract와 선언된 page clock에 맞춰 view-wire replay model을 정렬한다. Current-SDK 검사는 10개 contract copy와 SDK 검사를 통과하고, bridge 및 wire model은 17/17과 9/9, Editor view owner는 16/16 통과한다. Engines range, plugin version과 public release는 유지한다.
 
-- E39: Editor view의 event record를 SDK bridge logger와 error reporter로 전달한다. 단일 record `runtime.log` 직접 sender와 중복 refusal handler를 제거한다. Consumer fake-bridge Red는 view context가 bridge logger 대신 `undefined`를 제공함을 보였다. Refused-record error routing을 포함한 view owner 16/16과 86개 파일 record check가 통과한다.
+- E39: Editor view의 event record를 SDK bridge logger와 error reporter로 전달한다. 단일 record `runtime.log` 직접 sender와 중복 refusal handler를 제거한다. Consumer test-bridge Red는 view context가 bridge logger 대신 `undefined`를 제공함을 보였다. Refused-record error routing을 포함한 view owner 16/16과 86개 파일 record check가 통과한다.
 
 - E38: Specification의 checklist ID를 제거하고 implementation/validation/release status field를 추가하며, 영어와 한국어 changelog의 identifier와 code span을 맞춰 Editor 문서 contract를 복구한다. 과거 model skip과 완료된 F252 후속 항목의 사실을 보존한다.
 
@@ -160,5 +161,5 @@
 - F238-c-13.1, F238-c-13.2, F238-c-13.3: model은 공개된 contributions, binder keydown, view event case를 재생한다. bridge는 구독 전에 도착한 event를 버리며, page는 초기 theme을 `window.sokTheme`에서 읽는다. `CORE_PLUGIN_API_DIR`을 core main으로 지정하면 `make check`가 통과한다.
 - F238-c-23.1: `scripts/check-plugin.mjs`는 `CORE_PLUGIN_API_DIR`에서 SDK를 읽는다.
 - F238-c-13.5: view page의 exposure port에는 unregister가 없다. view channel이 registration의 제거를 게시하지 않기 때문이다. dispose는 로컬 listener, binding, 선언만 끝내며, model은 복사한 dispose case를 재생한다.
-- F238-c-13.6: page의 call은 core calls.json의 10000ms 제한과 late-reply 보고를 지킨다. model은 case 4개를 fake clock에서 재생한다.
+- F238-c-13.6: page의 call은 core calls.json의 10000ms 제한과 late-reply 보고를 지킨다. model은 case 4개를 manual clock에서 재생한다.
 - E14: view page는 view에 input chain이 없으므로 sidecar send마다 명시적인 빈 correlation identifier 목록을 보낸다. `open`, `save`, `watch.start`, `watch.change` trace 이벤트는 이미 선언되고 테스트되어 있었다.

@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- E61: scripts/check-stand-ins.mjs fails on a stand-in in the tests and the records outside the held list of test/stand-ins.json; the throwing formatter is a tracked fixture, and the fetch observers are removed because no page module calls fetch.
 - E69: The version is 0.0.30, which releases E68 with `engines.soksak` `^0.0.41`.
 - E68: `package.json` ships `ui/view-context.js`, which `ui/view.js` imports, and `test/pack.test.mjs` judges each relative import of a shipped module against the file list of `pnpm pack --dry-run`, parsed with `acorn` and `acorn-walk`. Red: the test reported `ui/view.js imports ./view-context.js, which the release does not hold`. Green: it passes, with the 157 tests of `make test`.
 - E67: The version is 0.0.29, which releases E66 with `engines.soksak` `^0.0.41`.
@@ -73,7 +74,7 @@
 
 - E40: Pin `@soksak/plugin-api` to the public core commit for API 0.0.21 and regenerate the lockfile with pnpm. Align the two copied view contracts and the view-wire replay model with the declared page clock. The current-SDK check passes all 10 contract copies and SDK checks; focused bridge and wire models pass 17/17 and 9/9, and the Editor view owner passes 16/16. Keep the engines range, plugin version and public release unchanged.
 
-- E39: Route Editor view event records through the SDK bridge logger and its error reporter. Remove the direct single-record `runtime.log` sender and duplicate refusal handler. The consumer fake-bridge Red showed that the view context exposed `undefined` instead of the bridge logger; the view owner now passes 16/16, including refused-record error routing, and the record check passes 86 files.
+- E39: Route Editor view event records through the SDK bridge logger and its error reporter. Remove the direct single-record `runtime.log` sender and duplicate refusal handler. The consumer test-bridge Red showed that the view context exposed `undefined` instead of the bridge logger; the view owner now passes 16/16, including refused-record error routing, and the record check passes 86 files.
 
 - E38: Restore the Editor documentation contract by removing checklist IDs from specifications, adding implementation/validation/release status fields, and aligning changelog identifiers and code spans in both languages. Preserve the historical model skip and its completed F252 follow-up.
 
@@ -162,5 +163,5 @@
 - F238-c-13.1, F238-c-13.2, F238-c-13.3: The models replay the published contributions, binder keydown and view event cases. The bridge drops an event that arrives before its subscription, and the page reads its initial theme from `window.sokTheme`. `make check` passes with `CORE_PLUGIN_API_DIR` set to core main.
 - F238-c-23.1: `scripts/check-plugin.mjs` loads the SDK from `CORE_PLUGIN_API_DIR`.
 - F238-c-13.5: The page's exposure port has no unregister, because the view channel publishes no removal of a registration; dispose ends the local listeners, bindings and declarations, and the model replays the copied dispose cases.
-- F238-c-13.6: The page's calls keep the 10000 millisecond limit and late-reply reporting of core calls.json; the model replays the four cases on a fake clock.
+- F238-c-13.6: The page's calls keep the 10000 millisecond limit and late-reply reporting of core calls.json; the model replays the four cases on a manual clock.
 - E14: The view page sends an explicit empty list of correlation identifiers with each sidecar send, because a view has no input chain; the trace events `open`, `save`, `watch.start` and `watch.change` were already declared and tested.

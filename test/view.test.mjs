@@ -75,15 +75,9 @@ test("the view page opens the file of its tab through the view channel", async (
 });
 
 test("the view page resolves extension points through the view bridge", async (t) => {
-  const fetches = [];
-  const fetchOf = globalThis.fetch;
-  globalThis.fetch = (input, init) => { fetches.push(String(input)); return fetchOf(input, init); };
-  t.after(() => { globalThis.fetch = fetchOf; });
   const editor = await openEditor(t);
   await editor.settle();
   assert.deepEqual(editor.view.api.filter(({ name }) => name === "contributions").map(({ args }) => args[0]), ["extension", "formatter"]);
-  assert.deepEqual(fetches, [],
-    `the view fetched ${fetches.join(", ")}; its start values carry its diagnostic declaration, and it reads no plugin list`);
 });
 
 test("the view page hands an exposure request of its surface to its exposure and answers a status from its own value", async (t) => {

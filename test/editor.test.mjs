@@ -1014,7 +1014,7 @@ test("a format without a connected formatter shows the refusal as the tab error"
 });
 
 test("a formatter that throws a value without a message shows the value as the tab error", async (t) => {
-  const formatter = `data:text/javascript,${encodeURIComponent("export const format = () => { throw 'formatter broke'; };")}`;
+  const formatter = new URL("./fixtures/throwing-formatter.mjs", import.meta.url).href;
   const editor = await openEditor(t, { contributions: [
     { id: "fmt", package: "@soksak/plugin-fmt", version: "1.0.0", manifest: { id: "fmt", contributes: {
       "editor.formatter": [{ range: "^1.0.0", module: "ui/fmt.js", extensions: ["js"] }],

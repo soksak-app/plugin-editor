@@ -41,13 +41,8 @@ test("the diagnostic module owns an explicit content-frame measurement lifecycle
   assert.equal(typeof editorDiagnostics.createViewFrameMeasurement, "function");
 });
 
-test("a release editor view has no diagnostic declaration in its start values and requests no file", async (t) => {
-  const fetches = [];
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => { fetches.push(String(url)); return { ok: false, status: 404 }; };
-  t.after(() => { globalThis.fetch = originalFetch; });
+test("a release editor view has no diagnostic declaration in its start values", async () => {
   assert.equal(await loadDiagnostics({ surface: "editor-1", diagnostics: null }), null);
-  assert.deepEqual(fetches, []);
 });
 
 test("a diagnostic editor view loads the declaration of its start values and its attach function", async () => {
