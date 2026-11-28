@@ -11,6 +11,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STAND_IN_PARTS = new Set(["fake", "fakes", "faked", "faking", "stub", "stubs", "stubbed", "stubbing", "mock", "mocks", "mocked", "mocking"]);
 const STAND_IN_FIXTURES = "test/fixtures/stand-in-check/";
+// The detector and its self-test hold the words that the detector searches for, such as the banned part names and the planted
+// module names, so they are its implementation and not test code that replaces a real input; the rule document is exempt for the same reason.
+const DETECTOR_SOURCES = new Set(["scripts/check-stand-ins.mjs", "test/stand-in-check.test.mjs"]);
 const RECORD_DOCUMENT = /^(?:docs\/.+\.md|CHANGELOG[^/]*\.md)$/;
 const TEST_SOURCE = /^(?:test\/.+|scripts\/.+)\.(?:mjs|js)$/;
 const MODULE_REPLACEMENT = /\bmock\.module\b/;
@@ -92,7 +95,7 @@ export function auditStandIns(files, readSource = (file) => readFileSync(path.jo
   const findings = [];
   const dependencies = declaredDependencies(files, readSource, findings);
   for (const file of [...new Set(files)].sort()) {
-    if (file.startsWith(STAND_IN_FIXTURES) || file === "docs/operations/examples.md" || file === "docs/operations/examples.ko.md") continue;
+    if (file.startsWith(STAND_IN_FIXTURES) || DETECTOR_SOURCES.has(file) || file === "docs/operations/examples.md" || file === "docs/operations/examples.ko.md") continue;
     if (!TEST_SOURCE.test(file) && !RECORD_DOCUMENT.test(file)) continue;
     let text;
     try { text = readSource(file); }
