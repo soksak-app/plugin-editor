@@ -2,6 +2,7 @@
   "id": "editor",
   "name": "편집기",
   "description": "프로젝트의 텍스트 파일을 CodeMirror로 열어 고치고 저장한다. 다른 플러그인이 언어, 강조, 서식 기능을 더할 수 있다.",
+  "maker": "soksak",
   "mark": "ed",
   "icon": "<path d=\"M3 2.5h6.5L13 6v7.5H3z\"/><path d=\"M9.5 2.5V6H13M5.5 9h5M5.5 11.5h3\"/>",
   "surface": {

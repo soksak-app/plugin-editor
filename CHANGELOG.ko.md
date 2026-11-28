@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - E61: scripts/check-stand-ins.mjs는 test/stand-ins.json 보류 목록 밖에서 시험과 기록의 stand-in에 실패한다. 예외를 던지는 formatter는 tracked fixture이고, page module이 fetch를 부르지 않으므로 fetch 감시를 지웠다.
 - E69: version은 0.0.30이고, E68를 `engines.soksak` `^0.0.41`로 release한다.
 - E68: `package.json`은 `ui/view.js`가 import하는 `ui/view-context.js`를 배포하고, `test/pack.test.mjs`는 배포되는 module의 상대 import를 `acorn`과 `acorn-walk`로 읽어 `pnpm pack --dry-run`의 파일 목록과 비교한다. Red: test가 `ui/view.js imports ./view-context.js, which the release does not hold`를 보고했다. Green: test가 통과하고, `make test`의 test 157개도 통과한다.

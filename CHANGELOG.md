@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - E61: scripts/check-stand-ins.mjs fails on a stand-in in the tests and the records outside the held list of test/stand-ins.json; the throwing formatter is a tracked fixture, and the fetch observers are removed because no page module calls fetch.
 - E69: The version is 0.0.30, which releases E68 with `engines.soksak` `^0.0.41`.
 - E68: `package.json` ships `ui/view-context.js`, which `ui/view.js` imports, and `test/pack.test.mjs` judges each relative import of a shipped module against the file list of `pnpm pack --dry-run`, parsed with `acorn` and `acorn-walk`. Red: the test reported `ui/view.js imports ./view-context.js, which the release does not hold`. Green: it passes, with the 157 tests of `make test`.
