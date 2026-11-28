@@ -1,5 +1,6 @@
 # 기능
 
+- [o] E70 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-editor로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-editor.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-editor를 담는다. 검증: make check 통과.
 - [~] E69 — P0: view context module을 배포하는 E68을 `engines.soksak` `^0.0.41`로 version 0.0.30으로 release하고 registry에 올린다. 진행: push 뒤 main의 release run이 게시한다.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin editor: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] E68 — P0: release는 배포되는 module이 import하는 모든 module을 갖는다. 입력: 0.0.29 release의 editor view는 `plugin file not found: soksak://editor/ui/view-context.js`로 불러오기에 실패했다. `ui/view.js`가 `./view-context.js`를 import하는데 `package.json`의 `files` 목록이 그것을 적지 않았기 때문이며, 그래서 파일이 연 tab에 편집기가 보이지 않았다. 기대: `files` 목록은 `ui/view-context.js`를 적고, 배포되는 module의 상대 import가 `pnpm pack`이 배포하지 않는 파일을 가리키면 test가 실패한다.
