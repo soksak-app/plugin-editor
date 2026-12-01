@@ -13,10 +13,10 @@ test("the core compatibility documents state the engines.soksak that the package
   );
 });
 
-// Core 0.0.41 is the core release that adds the surface of the view to each log record, which the content_frame event
-// (plugin.editor.view.content_frame) requires (E62-3); earlier releases omit it, so the frame payload fails the event catalog.
-test("the package requires core 0.0.41, the core release that adds the view surface to each content frame record (E62-3)", () => {
-  assert.equal(pkg.engines.soksak, "^0.0.41");
+// Core 0.0.61 is the first core release whose plugin reader knows the member maker of plugin.json; core 0.0.60 and earlier
+// refuse a manifest with a member that their table does not list. The later requirements of earlier releases hold within it.
+test("the package requires core 0.0.61, the first core release that reads the member maker (E72)", () => {
+  assert.equal(pkg.engines.soksak, "^0.0.61");
 });
 
 // A range ^0.0.z admits core 0.0.z and every later 0.0 release (core docs/spec/installation.md#versions-and-ranges), so the

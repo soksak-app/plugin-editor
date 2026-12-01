@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- E72: `engines.soksak`은 member `maker`를 읽는 첫 core release인 `^0.0.61`이다.
 - E71: version은 0.0.31이고, registry format 4 build가 목록에 오른 최신 version에서 읽는 `plugin.json`의 `maker` 필드를 release한다.
 - E70: package.json의 repository 필드는 registry가 요구하는 https://github.com/soksak-app/plugin-editor 형식이다.
 - F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.

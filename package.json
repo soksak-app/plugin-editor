@@ -11,7 +11,7 @@
     "url": "https://github.com/soksak-app/plugin-editor"
   },
   "engines": {
-    "soksak": "^0.0.41"
+    "soksak": "^0.0.61"
   },
   "files": [
     "plugin.json",
