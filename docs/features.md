@@ -1,7 +1,7 @@
 # Features
 
 - [o] E72 — P0: `engines.soksak` is `^0.0.61`, the first core release whose plugin reader knows the member `maker`. Behavior: the range `^0.0.41` admitted core 0.0.60, which refuses a manifest with a member that its table does not list, so that core refused `maker`. Expected: the range starts at 0.0.61.
-- [~] E71 — P1: Release the `maker` field of `plugin.json` as version 0.0.31, which the registry format 4 build reads from the newest listed version. Remains: the push to main and the release run.
+- [o] E71 — P1: Release the `maker` field of `plugin.json` as version 0.0.31, which the registry format 4 build reads from the newest listed version. Result: the release run published v0.0.31, and the registry lists it.
 - [o] E70 — P1: The package.json repository field names the repository by its https address, https://github.com/soksak-app/plugin-editor, the form that the registry requires. Input: the field held the npm form git+https://github.com/soksak-app/plugin-editor.git. Behavior: the field holds https://github.com/soksak-app/plugin-editor. Verified: make check passes.
 - [~] E69 — P0: Release E68, which ships the view context module, as version 0.0.30 with `engines.soksak` `^0.0.41`, and list it in the registry. Active: the release run of main publishes it after the push.
 - [o] F1250-6 — P1, follows core F1250: `plugin.json` declares the publisher `maker` as `soksak`, which the core plugin reader requires. Red: the `validateManifest` of the current core refused the manifest of HEAD with `plugin editor: maker is required`. Green: the converted manifest passes `validateManifest`.
